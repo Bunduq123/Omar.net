@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر عمر - OMAR STORE</title>
+    <!-- جلب الخطوط المزخرفة والاحترافية -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f1111;
+            --card-bg: #1a1a1a;
+            --accent: #febd69; 
+            --text: #ffffff;
+            --gold-grad: linear-gradient(45deg, #cc9933, #febd69, #ffffff, #cc9933);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- شاشة الدخول --- */
+        #login-page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; justify-content: center; 
+            align-items: center; z-index: 9999; transition: 0.8s;
+        }
+        .login-box {
+            background: #232f3e; padding: 40px; border-radius: 12px;
+            text-align: center; width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .login-box input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background: #121212; border: 1px solid #444; color: white; border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* --- الهيدر واللوجو --- */
+        #main-site { display: none; }
+
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: #232f3e; padding: 10px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; box-sizing: border-box; border-bottom: 1px solid #333;
+        }
+
+        .omar-logo { position: relative; cursor: pointer; text-decoration: none; }
+        .decorative-text {
+            font-family: 'Amiri', serif; font-size: 35px; font-style: italic;
+            background: var(--gold-grad); background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite; display: block;
+        }
+        [dir="ltr"] .decorative-text { font-family: 'Reenie Beanie', cursive; font-size: 45px; }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        .nav-btn {
+            background: #333; color: var(--accent); border: 1px solid var(--accent);
+            padding: 6px 12px; cursor: pointer; border-radius: 5px; font-size: 13px;
+        }
+
+        /* --- محتوى الصفحة --- */
+        .container { padding: 120px 20px 60px; max-width: 1100px; margin: auto; }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .product-card {
+            background: var(--card-bg); border-radius: 12px; padding: 25px;
+            text-align: center; border: 1px solid #333; transition: 0.3s;
+        }
+        .product-card:hover { border-color: var(--accent); }
+
+        .details-box { 
+            display: none; background: #000; padding: 15px; margin: 15px 0;
+            border-radius: 6px; border-right: 3px solid var(--accent);
+            font-size: 14px; color: #bbb; text-align: right;
+        }
+        [dir="ltr"] .details-box { border-right: none; border-left: 3px solid var(--accent); text-align: left; }
+
+        .btn {
+            background: var(--accent); color: #111; border: none;
+            padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 5px;
+        }
+        .btn-details { background: #444; color: #fff; }
+
+        /* --- السلة واتصل بنا --- */
+        #contact { text-align: center; background: #1a1a1a; padding: 60px 20px; border-radius: 15px; margin-top: 40px; }
+        
+        .cart-status {
+            position: fixed; bottom: 20px; left: 20px;
+            background: #232f3e; padding: 15px 25px; border-radius: 12px;
+            border: 1px solid var(--accent); z-index: 1001; box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        footer { text-align: center; padding: 40px; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <!-- صفحة الدخول -->
+    <div id="login-page">
+        <div class="login-box">
+            <div class="omar-logo" style="margin-bottom: 20px;">
+                <span class="decorative-text" data-ar="عمر" data-en="Omar">عمر</span>
+            </div>
+            <h3 data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</h3>
+            <input type="text" placeholder="اسم المستخدم" data-ar-placeholder="اسم المستخدم" data-en-placeholder="Username">
+            <input type="password" placeholder="كلمة المرور" data-ar-placeholder="كلمة المرور" data-en-placeholder="Password">
+            <button class="btn" style="width: 100%;" onclick="login()" data-ar="دخول" data-en="Login">دخول</button>
+        </div>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div id="main-site">
+        <nav>
+            <div class="omar-logo">
+                <span class="decorative-text" data-ar="عمر" data-en="Omar">عمر</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="#store" data-ar="المتجر" data-en="Store">المتجر</a>
+                <a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+                <button class="nav-btn" onclick="toggleLanguage()" id="lang-btn">English</button>
+                <button class="nav-btn" onclick="toggleCurrency()" id="curr-btn">USD / EGP</button>
+            </div>
+        </nav>
+
+        <section id="home" style="height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, #232f3e 0%, #0f1111 100%);">
+            <h1 data-ar="مرحباً بك في منصة عمر التجارية" data-en="Welcome to Omar Trading Platform">مرحباً بك في منصة عمر التجارية</h1>
+            <p data-ar="التميز في اختيار المنتجات" data-en="Excellence in Product Selection">التميز في اختيار المنتجات</p>
+        </section>
+
+        <section id="store" class="container">
+            <h2 data-ar="المنتجات" data-en="Products" style="text-align: center; margin-bottom: 50px;">المنتجات</h2>
+            <div class="products-grid">
+                
+                <!-- منتج 1 -->
+                <div class="product-card">
+                    <h3 data-ar="ساعة ذكية فاخرة" data-en="Luxury Smart Watch">ساعة ذكية فاخرة</h3>
+                    <p data-ar="السعر: " data-en="Price: "><span class="price-value" data-usd="300">300</span> <span class="currency-symbol">$</span></p>
+                    
+                    <button class="btn btn-details" onclick="toggleDetails('d1')" data-ar="تفاصيل" data-en="Details">تفاصيل</button>
+                    <a href="html.html">
+                         <button class="btn" onclick="addToCart(300)" data-ar="إضافة للسلة" data-en="Add to Cart">إضافة للسلة</button>
+                    </a>
+                    <div id="d1" class="details-box" data-ar="مواصفات: تتبع النبض، مقاومة للماء، شاشة AMOLED، بطارية 10 أيام." data-en="Specs: Heart rate tracking, Water resistant, AMOLED screen, 10-day battery.">
+                        مواصفات: تتبع النبض، مقاومة للماء، شاشة AMOLED، بطارية 10 أيام.
+                    </div>
+                </div>
+
+                <!-- منتج 2 -->
+                <div class="product-card">
+                    <h3 data-ar="لوح رقمي متطور" data-en="Advanced Tablet">لوح رقمي متطور</h3>
+                    <p data-ar="السعر: " data-en="Price: "><span class="price-value" data-usd="950">950</span> <span class="currency-symbol">$</span></p>
+                    
+                    <button class="btn btn-details" onclick="toggleDetails('d2')" data-ar="تفاصيل" data-en="Details">تفاصيل</button>
+                    <a href="html.html">
+                           <button class="btn" onclick="addToCart(950)" data-ar="إضافة للسلة" data-en="Add to Cart">إضافة للسلة</button>
+                    </a>
+                    <div id="d2" class="details-box" data-ar="مواصفات: سعة 256 جيجا، يدعم القلم الذكي، معالج جرافيك قوي." data-en="Specs: 256GB Storage, Stylus support, Powerful GPU.">
+                        مواصفات: سعة 256 جيجا، يدعم القلم الذكي، معالج جرافيك قوي.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2 data-ar="قنوات التواصل" data-en="Contact Channels">قنوات التواصل</h2>
+            <p style="font-size: 24px; color: var(--accent);">+201112759860</p>
+            <a href="https://wa.me" target="_blank" style="text-decoration: none;">
+                <button class="btn" style="background: #25D366; color: white; padding: 15px 40px;" data-ar="تواصل عبر واتساب" data-en="WhatsApp Chat">تواصل عبر واتساب</button>
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 OMAR STORE - All Rights Reserved</p>
+        </footer>
+
+        <!-- حاسبة السلة -->
+        <div class="cart-status">
+            <span data-ar="إجمالي الطلب: " data-en="Total Order: ">إجمالي الطلب: </span>
+            <span id="total-price">0</span> <span class="currency-symbol">$</span>
+            <button onclick="resetCart()" data-ar="إلغاء" data-en="Cancel" style="background: #b00; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; margin-right: 15px;">إلغاء</button>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            document.getElementById('login-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-site').style.display = 'block';
+            }, 800);
+        }
+
+        let totalUSD = 0;
+        let currentCurrency = 'USD';
+        const EGP_RATE = 48.5;
+
+        function addToCart(price) {
+            totalUSD += price;
+            updateDisplay();
+        }
+
+        function resetCart() {
+            if(confirm("Confirm Cancel?")) {
+                totalUSD = 0;
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            const val = (currentCurrency === 'USD') ? totalUSD : totalUSD * EGP_RATE;
+            document.getElementById('total-price').innerText = val.toLocaleString(undefined, {minimumFractionDigits: 0});
+        }
+
+        function toggleCurrency() {
+            currentCurrency = (currentCurrency === 'USD') ? 'EGP' : 'USD';
+            document.querySelectorAll('.currency-symbol').forEach(s => s.innerText = (currentCurrency === 'USD' ? '$' : 'جنيه'));
+            document.querySelectorAll('.price-value').forEach(p => {
+                const usd = parseFloat(p.getAttribute('data-usd'));
+                p.innerText = (currentCurrency === 'USD' ? usd : usd * EGP_RATE).toLocaleString();
+            });
+            updateDisplay();
+        }
+
+        function toggleLanguage() {
+            const isAr = document.documentElement.dir === 'rtl';
+            document.documentElement.dir = isAr ? 'ltr' : 'rtl';
+            document.getElementById('lang-btn').innerText = isAr ? 'عربي' : 'English';
+            
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.innerText = isAr ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+            });
+            document.querySelectorAll('input').forEach(el => {
+                el.placeholder = isAr ? el.getAttribute('data-en-placeholder') : el.getAttribute('data-ar-placeholder');
+            });
+        }
+
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
